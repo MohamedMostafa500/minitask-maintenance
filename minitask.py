@@ -33,6 +33,19 @@ def count_tasks(tasks):
     return len(tasks)
 
 
+# New Feature: Search Tasks
+def search_tasks(tasks, keyword):
+    keyword = keyword.strip().lower()
+
+    results = []
+
+    for task in tasks:
+        if keyword in task.lower():
+            results.append(task)
+
+    return results
+
+
 def main():
     tasks = []
 
@@ -42,7 +55,8 @@ def main():
         print("2. Show Tasks")
         print("3. Remove Task")
         print("4. Count Tasks")
-        print("5. Exit")
+        print("5. Search Tasks")
+        print("6. Exit")
 
         choice = input("Choose an option: ")
 
@@ -52,7 +66,6 @@ def main():
             try:
                 add_task(tasks, title)
                 print("Task added successfully!")
-
             except ValueError as error:
                 print("Error:", error)
 
@@ -71,6 +84,17 @@ def main():
             print("Total tasks:", count_tasks(tasks))
 
         elif choice == "5":
+            keyword = input("Enter search keyword: ")
+            results = search_tasks(tasks, keyword)
+
+            if results:
+                print("\nSearch Results:")
+                for task in results:
+                    print("-", task)
+            else:
+                print("No matching tasks found.")
+
+        elif choice == "6":
             print("Goodbye!")
             break
 
