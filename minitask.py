@@ -22,18 +22,17 @@ def show_tasks(tasks):
 def remove_task(tasks, title):
     title = title.strip()
 
-    if title in tasks:
-        tasks.remove(title)
-        return True
+    if title not in tasks:
+        return False
 
-    return False
+    tasks.remove(title)
+    return True
 
 
 def count_tasks(tasks):
     return len(tasks)
 
 
-# New Feature: Search Tasks
 def search_tasks(tasks, keyword):
     keyword = keyword.strip().lower()
 
